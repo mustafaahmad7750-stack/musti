@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year Iffu 🌸</title>
+<!-- Fonts: Playfair Display for heading, Poppins for everything else -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@500&display=swap" rel="stylesheet">
+<style>
+body { margin:0; font-family:'Poppins',sans-serif; background:#1a001a; color:#fff; display:flex; justify-content:center; align-items:center; height:100vh; overflow:hidden; }
+
+/* Screens */
+.screen { position:absolute; width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+.message { font-size:45px; max-width:90%; }
+
+/* Buttons */
+button { padding:15px 50px; font-size:28px; border-radius:50px; border:none; cursor:pointer; margin-top:20px; display:none; font-family:'Playfair Display',serif; font-weight:bold; transition:all 0.3s; box-shadow:0 0 10px #ff69b4; background:#ff69b4; color:#fff; }
+button:hover { transform: scale(1.2); box-shadow:0 0 25px #ff85c1; }
+
+/* Main card */
+#card { display:none; flex-direction:column; align-items:center; justify-content:flex-start; background: linear-gradient(135deg,#330022,#550033); width:100%; min-height:100vh; padding:50px; color:#ffe6f0; opacity:0; }
+#card h1 { font-family: 'Playfair Display', serif; font-size:70px; margin:0; }
+#card h2 { font-size:35px; margin:5px 0 30px 0; font-family: 'Playfair Display', serif; }
+.message-box { max-width:800px; text-align:left; font-size:22px; line-height:2; background: rgba(0,0,0,0.25); padding:30px; border-radius:20px; box-shadow:0 0 50px #ff69b4 inset; white-space:pre-wrap; }
+.gallery { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; margin-top:30px; display:none; }
+.gallery img { width:200px; height:200px; object-fit:cover; border-radius:50%; transition:all 0.5s; }
+.gallery img:hover { transform: scale(1.2); }
+
+.emoji { font-size:50px; margin:5px; animation: float 10s infinite ease-in-out; }
+@keyframes float {0%{transform:translateY(0);}50%{transform:translateY(-20px);}100%{transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<!-- STEP 1 -->
+<div id="step1" class="screen">
+  <div class="message" id="text1"></div>
+  <button id="btn1">HIIII</button>
+</div>
+
+<!-- STEP 2 -->
+<div id="step2" class="screen" style="display:none;">
+  <div class="message" id="text2"></div>
+  <button id="btn2a">THEEK HUU</button>
+  <button id="btn2b">MASTT HUU</button>
+</div>
+
+<!-- STEP 3 -->
+<div id="step3" class="screen" style="display:none;">
+  <div class="message" id="text3"></div>
+  <button id="btn3a">SUREEEE</button>
+  <button id="btn3b">YAYA</button>
+</div>
+
+<!-- STEP 4 -->
+<div id="step4" class="screen" style="display:none;">
+  <div class="message" id="text4"></div>
+  <button id="btn4">Press This 🌸</button>
+</div>
+
+<!-- MAIN CARD -->
+<div id="card">
+  <h1 style="opacity:0;">HAPPY NEW YEAR CUTIEEE<333</h1>
+  <h2 style="opacity:0;">Green Eyeddd Princesss 🌸</h2>
+  <div class="message-box" id="typedMessage"></div>
+  <div class="gallery">
+    <img src="image1.jpg">
+    <img src="image2.jpg">
+    <img src="image3.jpg">
+  </div>
+  <div style="font-size:35px; margin-top:30px;">💐🌸🌷</div>
+</div>
+
+<!-- Background music -->
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mp3">
+</audio>
+
+<script>
+// Typing effect
+function typeText(el, text, speed, callback){
+  let i=0;
+  function type(){ 
+    if(i<text.length){ el.innerHTML += text.charAt(i); i++; setTimeout(type,speed); } 
+    else if(callback) callback();
+  }
+  type();
+}
+
+// STEP 1
+typeText(document.getElementById('text1'), "HII BHONDUU<3", 100, ()=>{document.getElementById('btn1').style.display='block';});
+document.getElementById('btn1').onclick = ()=>{
+  document.getElementById('step1').style.display='none';
+  document.getElementById('step2').style.display='flex';
+  typeText(document.getElementById('text2'), "KAISI HO?", 100, ()=>{
+    document.getElementById('btn2a').style.display='inline-block';
+    document.getElementById('btn2b').style.display='inline-block';
+  });
+};
+
+// STEP 2 buttons
+document.getElementById('btn2a').onclick = nextStep3;
+document.getElementById('btn2b').onclick = nextStep3;
+
+// STEP 3
+function nextStep3(){
+  document.getElementById('step2').style.display='none';
+  document.getElementById('step3').style.display='flex';
+  typeText(document.getElementById('text3'), "I MADEE SOMETHINGG FOR YAA<3 WANNA SEE?", 80, ()=>{
+    document.getElementById('btn3a').style.display='inline-block';
+    document.getElementById('btn3b').style.display='inline-block';
+  });
+}
+document.getElementById('btn3a').onclick = nextStep4;
+document.getElementById('btn3b').onclick = nextStep4;
+
+// STEP 4
+function nextStep4(){
+  document.getElementById('step3').style.display='none';
+  document.getElementById('step4').style.display='flex';
+  typeText(document.getElementById('text4'), "If you are Iffu 🫵🏻", 80, ()=>{document.getElementById('btn4').style.display='block';});
+}
+
+// FINAL CARD
+document.getElementById('btn4').onclick = ()=>{
+  document.getElementById('step4').style.display='none';
+  const card = document.getElementById('card');
+  card.style.display='flex';
+  
+  const music = document.getElementById('bgMusic');
+  music.play();
+
+  // Slowly fade in main card (dramatic)
+  const h1 = card.querySelector('h1');
+  const h2 = card.querySelector('h2');
+  let opacity=0;
+  const fade = setInterval(()=>{
+    opacity+=0.01;
+    h1.style.opacity=opacity;
+    h2.style.opacity=opacity;
+    card.style.opacity=opacity;
+    if(opacity>=1) clearInterval(fade);
+  },30);
+
+  // Type main message
+  const msg = `Happy New Year Iffu🫶🏻
+
+Honestly not my best year but meeting u was definitely one of the best blessing in 2025 💎
+
+i do remember the day wen we started talking i guess it was 5th September seems like yesterday but cant believe its almost 4 months noww
+
+Ever since the memories and moments we shareddd are surely worth to remember for the rest of my lifeee ✨
+
+And i hope we share these moments in the future as well.🫠
+
+THANK YOU FOR MAKING THIS YEAR BEARABLE
+THANK YOU FOR BEING THERE.🌸
+
+the care u show for me U dontt EVEN knoww HOW much it meanss to meee.🌸
+
+I would do anythingg justt to see thatt shinee in your pretty green eyesss andd a smilee on your beautiful facee🌹.
+
+JUST know that i will always be here for you no matter what
+
+and wish you a very HAPPY NEW YEAR 🎊🤍
+
+Stay Happy Always.`;
+
+  // Type the message faster (but still dramatic)
+  typeText(document.getElementById('typedMessage'), msg, 60, ()=>{
+    // Show images after typing
+    document.querySelector('.gallery').style.display = 'flex';
+  });
+};
+</script>
+
+</body>
+</html>
